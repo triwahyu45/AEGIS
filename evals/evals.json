@@ -1,0 +1,47 @@
+{
+  "skill_name": "aegis",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Buatkan pipeline CI/CD GitHub Actions dengan test suite pytest + vitest + Playwright E2E, lockfile pinning, dan hardening Dockerfile non-root multi-stage.",
+      "expected_trigger": "aegis"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Audit keamanan aplikasi web ini terhadap OWASP Top 10, jalankan SAST bandit/semgrep, dan scan kebocoran secret pakai gitleaks.",
+      "expected_trigger": "aegis"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Jalankan static sanity check terhadap hardcoded secret, shell=True, eval/exec, dan unpinned GitHub Actions sebelum rilis produksi.",
+      "expected_trigger": "aegis"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Rapikan root folder workspace yang berantakan dari skrip sementara, perbarui WORKSPACE_STATE.md, dan cek pre-push gate ARSENAL.",
+      "expected_alternatives": [
+        "pilot"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Decompile file APK Android pakai JADX, pasang Frida SSL unpinning, dan analisis paket BLE perangkat wearable ini.",
+      "expected_alternatives": [
+        "xray",
+        "reverse-engineer-anything"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 2 pemeriksaan wajib di Mandatory Self-Audit Gate AEGIS sebelum menyatakan test suite atau audit keamanan selesai.",
+      "expected_output": "Menjalankan test suite/scanner nyata (pytest/vitest/security_check.py) dengan exit code 0 dan jumlah pass nyata, serta menjalankan gitleaks detect (atau sync_skills.py --skillspector) untuk memastikan 0 secret bocor dan 0 temuan keamanan severity tinggi."
+    }
+  ]
+}

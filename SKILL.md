@@ -1,6 +1,6 @@
 ---
 name: aegis
-description: Testing, Application Security & DevOps CI/CD playbook covering pytest/vitest/Playwright E2E, GitHub Actions CI, gitleaks CLI secret scanning, SAST (bandit/semgrep), Docker hardening, and supply-chain lockfiles. Use when designing test suites, hardening security, auditing dependencies, or building CI/CD pipelines. Do NOT use for workspace cleanliness/handoffs (use pilot) or APK/BLE reverse engineering (use xray).
+description: "Testing, AppSec & CI/CD playbook covering pytest/vitest/Playwright E2E, GitHub Actions, gitleaks secret scanning, SAST (bandit/semgrep), Docker hardening, and lockfiles. NOT for workspace ops (pilot) or APK/BLE RE (xray)."
 license: MIT
 compatibility: Cross-platform (Python 3.10+, Node.js, Git, GitHub Actions, Docker, gitleaks CLI)
 ---
@@ -15,7 +15,7 @@ Dedicated engineering reliability and security flagship (kept separate from alwa
 
 | Domain | Reference / Script | Key Coverage |
 | :--- | :--- | :--- |
-| **Automated Testing & CI/CD** | [`references/testing-and-ci.md`](references/testing-and-ci.md) | `pytest`, `vitest`, Playwright E2E, GitHub Actions matrix workflows, `gitleaks` CLI, lockfile pinning, & Docker non-root multi-stage builds |
+| **Automated Testing, TDD & Debugging CI/CD** | [`references/testing-and-ci.md`](references/testing-and-ci.md) *(+ installed local `test-driven-development` & `systematic-debugging` kits)* | `pytest`, `vitest`, Playwright E2E, Red-Green-Refactor TDD, root-cause debugging before fixes, GitHub Actions matrix workflows, `gitleaks` CLI, lockfile pinning, & Docker non-root multi-stage builds |
 | **AppSec, SAST & Supply-Chain Audit** | [`references/security-and-audit.md`](references/security-and-audit.md) | OWASP Top 10 checks, `bandit`/`semgrep` SAST, SkillSpector pre-install gate, prompt-injection defense, & zero-secret hygiene |
 | **Zero-Dependency Static Sanity Scanner** | [`scripts/security_check.py`](scripts/security_check.py) | Fast stdlib check for hardcoded secrets, `shell=True`, `eval`/`exec`, and unpinned actions (`--self-test`) |
 
