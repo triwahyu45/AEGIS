@@ -1,5 +1,7 @@
 # AEGIS
 
+![AEGIS Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_aegis.jpg)
+
 **Testing, Application Security & DevOps CI/CD** flagship skill for AI coding agents (`agentskills.io`-compliant).
 
 ## Included Modules
