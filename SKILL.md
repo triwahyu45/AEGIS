@@ -24,8 +24,9 @@ Dedicated engineering reliability and security flagship (kept separate from alwa
 ## Mandatory Self-Audit Gate
 
 Before declaring any test suite, security audit, or CI/CD pipeline complete:
-1. Run the actual test suite (`pytest` / `vitest` / `scripts/security_check.py`) and confirm exit code `0` with real pass counts.
-2. Run `gitleaks detect --source . --no-banner --redact` (or `pilot/scripts/sync_skills.py --skillspector`) to confirm zero leaked secrets or high-severity security findings.
+1. **Prove It Works (No Proxy Checks):** Verify against the real running artifact or live output — never rely on "it compiles", file timestamps, or self-reports; script deterministic checks when repeatable.
+2. Run the actual test suite (`pytest` / `vitest` / `scripts/security_check.py`) and confirm exit code `0` with real pass counts; check touched diffs to strip unjustified lint suppressions (`@ts-ignore`/`eslint-disable`/`noqa`) or commented-out dead code.
+3. Run `gitleaks detect --source . --no-banner --redact` (or `pilot/scripts/sync_skills.py --skillspector`) to confirm zero leaked secrets or high-severity security findings. For long unattended runs, keep an append-only `decisions.tsv` (`ts`, `phase`, `decision`, `why`, `evidence`, `result`).
 
 Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
 
