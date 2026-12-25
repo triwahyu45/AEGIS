@@ -12,6 +12,7 @@ Dedicated engineering reliability and security flagship (kept separate from alwa
 ---
 
 ## Routing Matrix
+- **Golden Starter**: [`templates/ci_security_gate.yml`](templates/ci_security_gate.yml) (GitHub Actions `gitleaks` secret scan + Python/Node test gate).
 
 | Domain | Reference / Script | Key Coverage |
 | :--- | :--- | :--- |
