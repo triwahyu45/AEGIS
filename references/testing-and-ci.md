@@ -21,3 +21,11 @@ Borrowed from formal-verification workflows (`anthropics/rattle`) — applies to
 - **Explicit Trusted Base (TCB) & Foreign Boundaries:** Every external API, FFI call, third-party binary, or OS assumption acts as an unverified axiom — document what is verified vs assumed, because one bad assumption voids downstream guarantees.
 - **Kill Stale Caches Before Final Verdict:** Stale caches can yield false passes after contract/schema/config edits. Fast targeted runs are for iterating only; clear relevant caches and run the **full clean test/build gate** before declaring done.
 - **Always Execute for Real Progress:** Even logically valid code can fail on stack overflow, OOM, deadlocks, or timeouts — run the real artifact under realistic limits to prove progress.
+
+## 5. Stretch-Target & Prove-the-Limit Optimization Loop
+Inspired by the *"Make it faster" → "Make it 100× faster" → "Prove it"* benchmark principle:
+1. **Baseline First:** Measure real wall-clock time, memory, payload bytes, FPS, or draw calls on a realistic workload before editing.
+2. **Set an Ambitious Target:** Do not settle for the first micro-optimization; compare current numbers against the **theoretical floor** (memory bandwidth, algorithm complexity, network RTT, hardware limit).
+3. **Profile, Don't Guess:** Isolate the single hottest bottleneck (flamegraph, SQL `EXPLAIN`, browser profiler, or `time.perf_counter()`), fix the architecture/algorithm before tweaking syntax.
+4. **"Prove It" Gate Before Stopping:** Whenever claiming *"this is the limit"*, show measured proof (bottleneck share + theoretical bound + why further changes trade off correctness or hardware limits) — never stop on intuition.
+5. **Preserve Correctness:** Verify exact output parity / tests pass after every optimization step, and report honest `before -> after` numbers.
