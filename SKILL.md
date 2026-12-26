@@ -1,6 +1,6 @@
 ---
 name: aegis
-description: "Testing, AppSec & CI/CD playbook covering pytest/vitest/Playwright E2E, GitHub Actions, gitleaks secret scanning, SAST (bandit/semgrep), Docker hardening, and lockfiles. NOT for workspace ops (pilot) or APK/BLE RE (xray)."
+description: "Testing, AppSec & CI/CD playbook covering pytest/vitest/Playwright E2E, GitHub Actions, gitleaks secret scanning, SAST (bandit/semgrep), Docker hardening, and lockfiles. Use when writing tests, auditing security, or setting up CI/CD gates. NOT for workspace ops (pilot) or APK/BLE RE (xray)."
 license: MIT
 compatibility: Cross-platform (Python 3.10+, Node.js, Git, GitHub Actions, Docker, gitleaks CLI)
 ---
@@ -21,6 +21,25 @@ Dedicated engineering reliability and security flagship (kept separate from alwa
 | **Zero-Dependency Static Sanity Scanner** | [`scripts/security_check.py`](scripts/security_check.py) | Fast stdlib check for hardcoded secrets, `shell=True`, `eval`/`exec`, and unpinned actions (`--self-test`) |
 
 ---
+
+## Quick Workflow
+
+1. Identify risk surface and test contract (unit, E2E, SAST, or secret scan).
+2. Repro bugs with a failing test first (Red-Green-Refactor) before patching code.
+3. Run full test suite + `scripts/security_check.py` + `gitleaks` with zero suppressions.
+4. Wire [`templates/ci_security_gate.yml`](templates/ci_security_gate.yml) into CI and report exact pass/fail counts.
+
+## Top Pitfalls
+
+- **Proxy passes:** Accepting "it compiles" or mocked checks instead of testing the live artifact.
+- **Weakened contracts:** Silencing failures with `@ts-ignore`, `noqa`, or skipped assertions.
+- **Unpinned CI actions / `shell=True`:** Always pin commit SHAs and avoid shell string interpolation.
+- **Secret leaks in fixtures/logs:** Use env var placeholders (`${VAR}`), never literal tokens.
+
+## Example Prompt → Output
+
+- *Prompt:* "Audit this repo and add a CI security gate."
+- *Output:* Findings report + `python -B scripts/security_check.py` exit `0` + `.github/workflows/ci_security_gate.yml` copied from template with `gitleaks` and tests green.
 
 ## Mandatory Self-Audit Gate
 
