@@ -13,3 +13,11 @@
 ## 3. Docker Hardening Checklist
 - Use multi-stage builds (`builder` -> `slim`/`distroless` runtime) to strip compilers and build secrets.
 - Always add a non-root `USER` (`adduser --disabled-password appuser`), pin base image digests/versions, and add `.dockerignore` excluding `.env`, `.git`, and caches.
+
+## 4. Contract-First & Anti-Cheat Verification (Distilled from Rattle)
+Borrowed from formal-verification workflows (`anthropics/rattle`) — applies to Python, TS, Rust, C++, and embedded without installing Rattle:
+- **Contracts First (`requires` / `ensures`):** State preconditions, postconditions, and tricky loop/state invariants *before* writing code; callers must never rely on hidden implementation details.
+- **Never Cheat a Pass (Anti-Reward-Hacking):** Never force green CI/tests by weakening assertions/contracts, tightening preconditions to dodge edge cases, silencing checks (`@ts-ignore`, `eslint-disable`, `# noqa`, `skip`/`xfail`), or fabricating mocks/axioms unless explicitly approved. Report the exact open failure and why instead.
+- **Explicit Trusted Base (TCB) & Foreign Boundaries:** Every external API, FFI call, third-party binary, or OS assumption acts as an unverified axiom — document what is verified vs assumed, because one bad assumption voids downstream guarantees.
+- **Kill Stale Caches Before Final Verdict:** Stale caches can yield false passes after contract/schema/config edits. Fast targeted runs are for iterating only; clear relevant caches and run the **full clean test/build gate** before declaring done.
+- **Always Execute for Real Progress:** Even logically valid code can fail on stack overflow, OOM, deadlocks, or timeouts — run the real artifact under realistic limits to prove progress.
