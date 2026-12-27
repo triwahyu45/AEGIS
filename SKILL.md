@@ -19,6 +19,7 @@ Dedicated engineering reliability and security flagship (kept separate from alwa
 | **Automated Testing, TDD & Debugging CI/CD** | [`references/testing-and-ci.md`](references/testing-and-ci.md) *(+ installed local `test-driven-development` & `systematic-debugging` kits)* | `pytest`, `vitest`, Playwright E2E, Red-Green-Refactor TDD, root-cause debugging before fixes, GitHub Actions matrix workflows, `gitleaks` CLI, lockfile pinning, & Docker non-root multi-stage builds |
 | **AppSec, SAST & Supply-Chain Audit** | [`references/security-and-audit.md`](references/security-and-audit.md) | OWASP Top 10 checks, `bandit`/`semgrep` SAST, SkillSpector pre-install gate, prompt-injection defense, zero-secret hygiene, & Cloudflare Free defensive bot/AI-scraper protection checklist |
 | **Zero-Dependency Static Sanity Scanner** | [`scripts/security_check.py`](scripts/security_check.py) | Fast stdlib check for hardcoded secrets, `shell=True`, `eval`/`exec`, and unpinned actions (`--self-test`) |
+| **API Load Testing (`Grafana k6`)** | [`templates/k6_api_load_test.js`](templates/k6_api_load_test.js), [`references/testing-and-ci.md`](references/testing-and-ci.md) §6 | `smoke`/`load`/`stress`/`spike` stages, CI fail thresholds (`rate<0.01`, `p(95)<200 ms`) for Laravel/Rust/Node/Python APIs |
 
 ---
 

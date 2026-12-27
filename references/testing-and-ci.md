@@ -6,6 +6,8 @@
 - **E2E (`Playwright`)**: Run headless (`chromium.launch(headless=True)`), assert 0 console errors, 0 failed network requests, and visual parity on critical routes.
 
 ## 2. GitHub Actions CI Hygiene
+
+- For tracked-file privacy tests, build the search pattern at runtime so the scanner source cannot match its own pattern. With `git grep -q`, require exit code 1 for zero matches. Exit code 0 means a match, and a higher exit code means the scan failed.
 - Pin third-party Actions to major tags or full commit SHAs; set minimal `permissions: { contents: read }`.
 - Use **`gitleaks` CLI** (free MIT binary) instead of commercial `gitleaks-action v2+` for organization repos.
 - Always commit lockfiles (`skills.lock`, `package-lock.json`, `uv.lock`) so CI builds are reproducible.
@@ -29,3 +31,13 @@ Inspired by the *"Make it faster" → "Make it 100× faster" → "Prove it"* ben
 3. **Profile, Don't Guess:** Isolate the single hottest bottleneck (flamegraph, SQL `EXPLAIN`, browser profiler, or `time.perf_counter()`), fix the architecture/algorithm before tweaking syntax.
 4. **"Prove It" Gate Before Stopping:** Whenever claiming *"this is the limit"*, show measured proof (bottleneck share + theoretical bound + why further changes trade off correctness or hardware limits) — never stop on intuition.
 5. **Preserve Correctness:** Verify exact output parity / tests pass after every optimization step, and report honest `before -> after` numbers.
+
+## 6. API Load & Performance Testing (`Grafana k6`)
+Starter template: [`templates/k6_api_load_test.js`](../templates/k6_api_load_test.js) (for Laravel, Rust/Axum, Node, or FastAPI endpoints; never stress-test unauthorized external hosts).
+- **4 Standard Profiles:**
+  - **Smoke (`1–2 VUs`):** sanity-check script & endpoint before heavy runs.
+  - **Load:** gradual ramp → sustained expected plateau → ramp-down.
+  - **Stress:** progressive steps past normal capacity to locate breaking points / bottlenecks.
+  - **Spike:** sudden surge + quick drop to measure crash resilience & recovery time.
+- **CI Pass/Fail Thresholds:** assert SLOs explicitly (`http_req_failed: ['rate<0.01']`, `http_req_duration: ['p(95)<200']`); k6 exits non-zero on threshold breach so CI blocks regressions automatically.
+- **Official Docs:** [k6 Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) · [k6 Test Types](https://grafana.com/docs/k6/latest/testing-guides/test-types/)
