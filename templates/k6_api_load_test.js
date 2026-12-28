@@ -32,9 +32,23 @@ const PROFILES = {
   ],
 };
 
+if (!Object.prototype.hasOwnProperty.call(PROFILES, PROFILE)) {
+  throw new Error(`Unknown PROFILE="${PROFILE}". Use one of: ${Object.keys(PROFILES).join(', ')}`);
+}
+
+const isLoopback = /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(?::\d+)?(\/|$)/i.test(TARGET_URL);
+const isHeavyProfile = PROFILE === 'stress' || PROFILE === 'spike';
+if (isHeavyProfile && !isLoopback && String(__ENV.ALLOW_EXTERNAL_LOAD || '').toLowerCase() !== 'true') {
+  throw new Error(
+    `Refusing PROFILE="${PROFILE}" against non-loopback TARGET_URL="${TARGET_URL}". ` +
+    'Set -e ALLOW_EXTERNAL_LOAD=true only for explicitly authorized targets.'
+  );
+}
+
 export const options = {
-  stages: PROFILES[PROFILE] || PROFILES.smoke,
+  stages: PROFILES[PROFILE],
   thresholds: {
+    checks: ['rate>0.99'],
     http_req_failed: ['rate<0.01'],
     http_req_duration: ['p(95)<200'],
   },
