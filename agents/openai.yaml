@@ -1,0 +1,4 @@
+interface:
+  display_name: "AEGIS"
+  short_description: "Run software quality, static security, and CI checks."
+  brand_color: "#64748B"
